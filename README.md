@@ -6,6 +6,8 @@
 
 *[English below](#english).*
 
+Le tamia est un petit écureuil rayé qui amasse des réserves pour l'hiver ; en grec ancien, *tamias* désigne l'intendant, qui veille sur les biens. Ici, les réserves sont des vidéos.
+
 > Projet indépendant, sans lien avec YouTube ni Google. YouTube est une marque de Google LLC.
 
 <!-- INSTALLATION : lien du Chrome Web Store à ajouter une fois l'extension acceptée. -->
@@ -22,7 +24,7 @@
 | --- | --- | --- |
 | Sous la vidéo | oui | déjà fourni par YouTube |
 | Notifications | oui | oui |
-| Miniatures, au survol (accueil, recherche, chaînes, Shorts, playlists, colonne de droite, fin de vidéo) | oui | oui |
+| Miniatures, au survol (accueil, recherche, chaînes, Shorts, playlists, colonne de droite, fin de vidéo) | oui, sauf là où YouTube affiche déjà sa propre horloge | oui |
 | Clic droit sur un lien YouTube, sur n'importe quel site | oui | oui |
 
 - L'horloge devient une coche quand la vidéo est dans la liste. Un second clic la retire.
@@ -64,7 +66,7 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 
 ## English
 
-**“Watch later” and “Save to playlist” buttons, everywhere they are missing on YouTube.** A Chrome extension.
+**“Watch later” and “Save to playlist” buttons, everywhere they are missing on YouTube.** A Chrome extension, named after the chipmunk (*Tamias*), who stores food for the winter.
 
 ![The clock and bookmark buttons on a thumbnail](magasin/images/en/1-miniatures.png)
 
@@ -73,7 +75,7 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 | ![Both buttons under each notification thumbnail](magasin/images/en/2-notifications.png) | ![The button next to Save, turned into a check mark](magasin/images/en/3-video.png) |
 
 - **Below the video**, in **notifications**, on **thumbnails** when hovered (home, search, channels, Shorts, playlists, sidebar, end screen), and by **right-clicking any YouTube link**, on any website.
-- The clock turns into a check mark once the video is in the list. Click again to remove it.
+- The clock turns into a check mark once the video is in the list. Click again to remove it. Where YouTube already shows its own clock, on channel pages for instance, only the playlist button is added.
 - No data collected, no cookies read: requests are sent by the YouTube page itself. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
 
 This is an independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.

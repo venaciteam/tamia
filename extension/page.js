@@ -24,6 +24,10 @@
     lecteur: '#movie_player',
     vignette: 'yt-thumbnail-view-model, ytd-thumbnail, .ytp-modern-videowall-still-image, .ytp-autonav-endscreen-upnext-thumbnail, .ytp-videowall-still-image, yt-image, img',
     lienVignette: '.ytp-ce-covering-overlay, .ytp-modern-videowall-still, .ytp-videowall-still',
+    // l'horloge que YouTube montre lui-même au survol, sur les pages de chaîne par exemple
+    natifAuSurvol: 'yt-thumbnail-hover-overlay-toggle-actions-view-model toggle-button-view-model', // posé au premier survol
+    natifPermanent: 'ytd-thumbnail-overlay-toggle-button-renderer', // toujours là, caché hors survol
+    marqueHorloge: /"WATCH_LATER"/,
     // Une playlist ou un mix entier n'est pas une vidéo.
     collection: 'yt-collection-thumbnail-view-model, ytd-playlist-thumbnail',
     fenetrePlaylists: 'yt-contextual-sheet-layout',
@@ -439,6 +443,7 @@
   let vise = null;     // 'plus-tard' | 'playlist' | null
   let souris = null;
   let minuterie = 0;
+  let arrivee = 0;     // quand la souris est arrivée sur cette miniature
 
   function creerPanneau() {
     const hote = document.createElement('div');
@@ -505,6 +510,21 @@
     return null;
   }
 
+  // YouTube montre-t-il déjà sa propre horloge sur cette miniature ? La nôtre s'efface alors, le signet reste.
+  // null : son bouton vient d'être posé, mais il n'est pas encore rempli.
+  function horlogeDeYoutube(b) {
+    let reponse = false;
+    for (const e of document.querySelectorAll(`${YT.natifAuSurvol}, ${YT.natifPermanent}`)) {
+      const r = e.getBoundingClientRect();
+      if (!r.width || r.left < b.left - 2 || r.right > b.right + 2 || r.top < b.top - 2 || r.bottom > b.bottom + 2) continue;
+      if (e.matches(YT.natifPermanent) && !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+      const donnees = (e.polymerController ?? e).data;
+      if (!donnees) { reponse = null; continue; }
+      try { if (YT.marqueHorloge.test(JSON.stringify(donnees))) return true; } catch { /* illisible : la nôtre reste */ }
+    }
+    return reponse;
+  }
+
   function miniatureSous(x, y) {
     const s = sonder(x, y);
     return s?.id ? s : null;
@@ -516,7 +536,7 @@
     const b = cible.boite;
     const bas = Math.min(b.bottom, innerHeight);
     const x = Math.max(b.left, 0) + MARGE;
-    const droite = x + 2 * TAILLE + ECART;
+    const droite = x + (cible.natif ? TAILLE : 2 * TAILLE + ECART);
     let y = Math.max(b.top, 0) + MARGE;
     for (let essai = 0; essai < 6; essai++) {
       if (y + TAILLE > bas) return false;
@@ -537,7 +557,8 @@
 
   function boutonSous(x, y) {
     if (!cible || x < cible.x || y < cible.y || y > cible.y + TAILLE) return null;
-    if (x <= cible.x + TAILLE) return 'plus-tard';
+    if (x <= cible.x + TAILLE) return cible.natif ? 'playlist' : 'plus-tard';
+    if (cible.natif) return null;
     const x2 = cible.x + TAILLE + ECART;
     return x >= x2 && x <= x2 + TAILLE ? 'playlist' : null;
   }
@@ -547,11 +568,13 @@
     if (!panneau) creerPanneau();
     const avant = cible?.id;
     cible = miniatureSous(souris.x, souris.y);
+    if (cible && cible.id !== avant) arrivee = performance.now();
+    if (cible) cible.natif = horlogeDeYoutube(cible.boite) ?? performance.now() - arrivee < 300; // dans le doute, ne pas clignoter
     if (cible && !placer()) cible = null;
     vise = cible ? boutonSous(souris.x, souris.y) : null;
     if (cible?.id !== avant) {
       clearTimeout(minuterie);
-      if (cible) { const { id } = cible; minuterie = setTimeout(() => verifier(id), 350); }
+      if (cible) { const { id } = cible; minuterie = setTimeout(() => { suivre(); if (cible?.id === id && !cible.natif) verifier(id); }, 350); }
     }
     peindrePanneau();
   }
@@ -564,6 +587,7 @@
     if (hote.parentElement !== parent) parent.append(hote);
     const { id } = cible;
     const m = messages.get(id);
+    tard.style.display = cible.natif ? 'none' : '';
     poserDessin(tard, dans(id) ? 'coche' : 'horloge');
     tard.classList.toggle('vise', vise === 'plus-tard');
     tard.classList.toggle('attente', enCours.has(id));
@@ -600,9 +624,9 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       if (type !== 'click') return;
-      const { id, x, y } = cible;
+      const { id, x, y, natif } = cible;
       if (role === 'plus-tard') changer(id, !dans(id));
-      else ouvrirPlaylists(id, { left: x + TAILLE + ECART, top: y, width: TAILLE, height: TAILLE });
+      else ouvrirPlaylists(id, { left: natif ? x : x + TAILLE + ECART, top: y, width: TAILLE, height: TAILLE });
     }, { capture: true });
   }
 
