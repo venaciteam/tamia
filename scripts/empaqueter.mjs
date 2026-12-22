@@ -47,8 +47,10 @@ if (process.argv.includes('--verifier')) process.exit(0);
 // Archive .zip minimale, sans dépendance : mêmes octets à chaque fabrication.
 const DATE = ((2026 - 1980) << 9) | (1 << 5) | 1;
 const corps = []; const index = []; let position = 0;
-for (const p of fichiers) {
-  const nom = Buffer.from(relative(EXT, p).split(sep).join('/'));
+// Le texte de la licence accompagne l’extension.
+const contenu = [...fichiers.map((p) => [relative(EXT, p).split(sep).join('/'), p]), ['LICENSE.txt', join(RACINE, 'LICENSE')]];
+for (const [chemin, p] of contenu) {
+  const nom = Buffer.from(chemin);
   const brut = readFileSync(p); const compresse = deflateRawSync(brut, { level: 9 });
   const champs = Buffer.alloc(26);
   champs.writeUInt16LE(20, 0); champs.writeUInt16LE(0x0800, 2); champs.writeUInt16LE(8, 4); champs.writeUInt16LE(0, 6); champs.writeUInt16LE(DATE, 8);
@@ -59,7 +61,7 @@ for (const p of fichiers) {
   corps.push(tete); position += tete.length;
 }
 const table = Buffer.concat(index); const fin = Buffer.alloc(22);
-fin.write('PK\x05\x06', 0, 'latin1'); fin.writeUInt16LE(fichiers.length, 8); fin.writeUInt16LE(fichiers.length, 10); fin.writeUInt32LE(table.length, 12); fin.writeUInt32LE(position, 16);
+fin.write('PK\x05\x06', 0, 'latin1'); fin.writeUInt16LE(contenu.length, 8); fin.writeUInt16LE(contenu.length, 10); fin.writeUInt32LE(table.length, 12); fin.writeUInt32LE(position, 16);
 
 const nom = fr.nom.message.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\W+/g, '-');
 const base = process.env.VENACITY_BUILD ?? (process.platform === 'darwin' ? join(homedir(), 'Library/Caches/venacity-build') : join(process.env.LOCALAPPDATA ?? homedir(), 'venacity-build'));
