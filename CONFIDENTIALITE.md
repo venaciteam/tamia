@@ -2,12 +2,16 @@
 
 *Dernière mise à jour : 22 décembre 2026. [English below](#english).*
 
-**L'extension ne collecte aucune donnée.** Il n'y a ni serveur, ni compte, ni statistiques, ni publicité.
+**Rien n'est transmis à l'auteur de l'extension ni à un tiers : les demandes ne partent que vers YouTube.** Il n'y a ni serveur, ni compte propre à l'extension, ni statistiques, ni publicité.
 
 - **Ce qu'elle voit** : l'identifiant de la vidéo affichée ou survolée sur YouTube, et si cette vidéo est déjà dans « À regarder plus tard ». Cette réponse vient de YouTube et reste en mémoire le temps que la page est ouverte.
 - **Ce qu'elle envoie** : seulement des demandes à YouTube (ajouter une vidéo, la retirer, savoir si elle est dans la liste, ouvrir la fenêtre des playlists). C'est la page de YouTube qui les envoie, avec la session déjà ouverte. Rien ne part vers un autre site.
 - **Ce qu'elle ne lit pas** : les cookies, les mots de passe, l'historique.
 - **Ce qu'elle garde** : rien, sauf une marque dans l'onglet ouvert quand le bandeau vert a été fermé, effacée avec l'onglet.
+
+## Règles du Chrome Web Store
+
+Au sens de ces règles, l'extension traite du contenu de page : les liens et identifiants des vidéos, uniquement pour afficher ses boutons et transmettre les demandes à YouTube. Cette utilisation respecte le règlement du Chrome Web Store sur les données utilisateur, y compris les exigences d'utilisation limitée (*Limited Use*). Rien n'est vendu, ni utilisé à d'autres fins.
 
 ## Autorisations demandées
 
@@ -24,12 +28,14 @@ Question ou problème : [tickets du projet](https://github.com/venaciteam/tamia/
 
 ## English
 
-**The extension collects no data.** There is no server, no account, no analytics and no advertising.
+**Nothing is sent to the author of the extension or to any third party: requests only go to YouTube.** There is no server, no account specific to the extension, no analytics and no advertising.
 
 - **What it sees**: the ID of the video being displayed or hovered on YouTube, and whether it is already in Watch later. That answer comes from YouTube and stays in memory only while the page is open.
 - **What it sends**: only requests to YouTube (add a video, remove it, check whether it is in the list, open the playlist window). They are sent by the YouTube page itself, using the session already open. Nothing goes to any other site.
 - **What it does not read**: cookies, passwords, browsing history.
 - **What it keeps**: nothing, except a flag in the open tab when the green notice has been closed, erased with the tab.
+
+Under the Chrome Web Store policies, the extension handles website content: video links and IDs, only to show its buttons and pass requests to YouTube. This use complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. Nothing is sold or used for any other purpose.
 
 | Permission | Purpose |
 | --- | --- |
