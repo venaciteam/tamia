@@ -1,9 +1,9 @@
 // Icône de Tamia, dessinée en SVG et convertie par Chrome (macOS, Node 22 ou plus) :
-//   node assets/logo/generer.mjs    refait assets/logo/tamia.svg et extension/icones/*.png
+//   node assets/logo/generer.mjs    refait assets/logo/tamia.svg, extension/icones/*.png et magasin/images/icone-128.png
 //
 // Un signet, pour ce qui est mis de côté, et un gland, la réserve du tamia.
 // Même recette que les autres applis : carré arrondi à 22 %, dégradé vertical d'une seule teinte, symbole blanc.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lancer, pause } from '../../essais/chrome.mjs';
 
@@ -16,8 +16,10 @@ const CUPULE = 'M250 418C250 292 366 228 512 228S774 292 774 418Q774 470 722 470
 const TIGE = 'M512 236Q512 176 560 146';
 
 function svg(taille) {
+  // Consigne du Store pour l'image de 128 px : dessin de 96 px, entouré de 16 px transparents.
+  const cadre = taille === 128 ? '-170.67 -170.67 1365.33 1365.33' : '0 0 1024 1024';
   const gland = taille <= 32 ? 0.62 : 0.52; // plus gros dans les petites tailles, pour rester lisible
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${taille}" height="${taille}" viewBox="0 0 1024 1024"><defs><linearGradient id="fond" x2="0" y2="1"><stop stop-color="${HAUT}"/><stop offset="1" stop-color="${BAS}"/></linearGradient><mask id="signet"><path d="${SIGNET}" fill="#fff"/><g transform="translate(512 432) scale(${gland}) translate(-512 -540)"><path d="${CORPS}${CUPULE}"/><path d="${TIGE}" fill="none" stroke="#000" stroke-width="60" stroke-linecap="round"/></g></mask></defs><rect width="1024" height="1024" rx="225" fill="url(#fond)"/><rect width="1024" height="1024" fill="#fff" mask="url(#signet)"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${taille}" height="${taille}" viewBox="${cadre}"><defs><linearGradient id="fond" x2="0" y2="1"><stop stop-color="${HAUT}"/><stop offset="1" stop-color="${BAS}"/></linearGradient><mask id="signet"><path d="${SIGNET}" fill="#fff"/><g transform="translate(512 432) scale(${gland}) translate(-512 -540)"><path d="${CORPS}${CUPULE}"/><path d="${TIGE}" fill="none" stroke="#000" stroke-width="60" stroke-linecap="round"/></g></mask></defs><rect width="1024" height="1024" rx="225" fill="url(#fond)"/><rect width="1024" height="1024" fill="#fff" mask="url(#signet)"/></svg>`;
 }
 
 const c = await lancer(null, [1280, 1000]);
@@ -30,6 +32,7 @@ for (const t of [16, 32, 48, 128]) {
   await pause(150);
   writeFileSync(join(SORTIE, `${t}.png`), Buffer.from((await p.s('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
 }
+copyFileSync(join(SORTIE, '128.png'), join(ICI, '../../magasin/images/icone-128.png'));
 writeFileSync(join(ICI, 'tamia.svg'), `${svg(512).replace(' width="512" height="512"', '')}\n`);
 console.log(SORTIE);
 c.fin();

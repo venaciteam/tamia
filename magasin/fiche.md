@@ -19,7 +19,7 @@ Ajoute les boutons « À regarder plus tard » et « Enregistrer dans une playli
 
 L'horloge devient une coche quand la vidéo est dans la liste. Un second clic la retire.
 
-Aucune donnée collectée, aucun cookie lu, aucune publicité. Le code est public.
+Rien n'est envoyé ailleurs que chez YouTube. Aucun cookie lu, aucune publicité. Le code est public.
 
 Projet indépendant, sans lien avec YouTube ni Google. YouTube est une marque de Google LLC. Films des captures : (CC) Blender Foundation | studio.blender.org.
 
@@ -36,7 +36,7 @@ Adds “Watch later” and “Save to playlist” buttons where they are missing
 
 The clock turns into a check mark once the video is in the list. Click again to remove it.
 
-No data collected, no cookies read, no ads. The source code is public.
+Nothing is sent anywhere but YouTube. No cookies read, no ads. The source code is public.
 
 Independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC. Films in the screenshots: (CC) Blender Foundation | studio.blender.org.
 
@@ -48,5 +48,5 @@ Independent project, not affiliated with YouTube or Google. YouTube is a tradema
 - **activeTab**: Shows that confirmation in the current page, only after the person used the right-click entry.
 - **Host permission (www.youtube.com)**: Shows the buttons in YouTube pages and passes requests to YouTube.
 - **Remote code**: No.
-- **Data usage**: aucune case à cocher (rien n'est collecté), puis les trois attestations.
+- **Data usage**: « Website content » (liens et identifiants des vidéos), puis les attestations. Google compte aussi ce qui est seulement lu dans la page : ne rien cocher serait inexact.
 - **Privacy policy**: adresse de `CONFIDENTIALITE.md` sur GitHub.

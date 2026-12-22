@@ -33,7 +33,7 @@ Le tamia est un petit écureuil rayé qui amasse des réserves pour l'hiver ; en
 
 ## Confidentialité
 
-Aucune donnée n'est collectée, enregistrée ni envoyée ailleurs que chez YouTube, et l'extension ne lit aucun cookie. Détail : [CONFIDENTIALITE.md](CONFIDENTIALITE.md).
+Rien n'est envoyé ailleurs que chez YouTube, et l'extension ne lit aucun cookie. Détail : [CONFIDENTIALITE.md](CONFIDENTIALITE.md).
 
 ## Un bandeau vert est apparu
 
@@ -76,6 +76,6 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 
 - **Below the video**, in **notifications**, on **thumbnails** when hovered (home, search, channels, Shorts, playlists, sidebar, end screen), and by **right-clicking any YouTube link**, on any website.
 - The clock turns into a check mark once the video is in the list. Click again to remove it. Where YouTube already shows its own clock, on channel pages for instance, only the playlist button is added.
-- No data collected, no cookies read: requests are sent by the YouTube page itself. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
+- Nothing is sent anywhere but YouTube, and no cookies are read: requests are sent by the YouTube page itself. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
 
 This is an independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.
