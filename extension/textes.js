@@ -1,0 +1,68 @@
+// Tous les textes affichés dans les pages de YouTube, dans la langue de l'interface de YouTube
+// (français, sinon anglais). Ceux du menu du clic droit sont dans _locales.
+(() => {
+  const NOM = 'Tamia';
+  const DEPOT = 'https://github.com/venaciteam/tamia';
+  const TEXTES = {
+    fr: {
+      plusTard: 'À regarder plus tard',
+      retirer: 'Retirer de « À regarder plus tard »',
+      playlist: 'Enregistrer dans une playlist',
+      ajout: 'Ajout…',
+      retrait: 'Retrait…',
+      ajoutee: 'Ajoutée ✓',
+      retiree: 'Retirée',
+      ajouteeLong: 'Ajoutée à « À regarder plus tard »',
+      retireeLong: 'Retirée de « À regarder plus tard »',
+      courtPlusTard: 'Plus tard',
+      courtAjoutee: 'Ajoutée',
+      courtEchec: 'Échec',
+      enCours: 'Déjà en cours',
+      connexion: 'Connexion à YouTube nécessaire',
+      change: 'YouTube a changé, action impossible',
+      silence: 'YouTube n’a pas répondu',
+      refus: 'Refusé par YouTube',
+      echec: 'Échec, réessayer',
+      zoneEnvoi: 'l’ajout aux listes',
+      zoneFenetre: 'la fenêtre des playlists',
+      zoneRangee: 'le bouton sous la vidéo',
+      zoneMiniatures: 'les boutons des miniatures',
+      zoneNotifications: 'les boutons des notifications',
+      signal: (zones) => `${NOM} : YouTube a changé son interface. Ne fonctionne plus : ${zones}.`,
+      signaler: 'Signaler',
+      fermer: 'Fermer',
+    },
+    en: {
+      plusTard: 'Watch later',
+      retirer: 'Remove from Watch later',
+      playlist: 'Save to playlist',
+      ajout: 'Adding…',
+      retrait: 'Removing…',
+      ajoutee: 'Added ✓',
+      retiree: 'Removed',
+      ajouteeLong: 'Added to Watch later',
+      retireeLong: 'Removed from Watch later',
+      courtPlusTard: 'Later',
+      courtAjoutee: 'Added',
+      courtEchec: 'Failed',
+      enCours: 'Already in progress',
+      connexion: 'Sign in to YouTube first',
+      change: 'YouTube has changed, action unavailable',
+      silence: 'YouTube did not respond',
+      refus: 'Rejected by YouTube',
+      echec: 'Failed, please retry',
+      zoneEnvoi: 'saving to lists',
+      zoneFenetre: 'the playlist window',
+      zoneRangee: 'the button below the video',
+      zoneMiniatures: 'the thumbnail buttons',
+      zoneNotifications: 'the notification buttons',
+      signal: (zones) => `${NOM}: YouTube changed its interface. No longer working: ${zones}.`,
+      signaler: 'Report',
+      fermer: 'Close',
+    },
+  };
+  globalThis[Symbol.for('arpt-textes')] = {
+    depot: DEPOT,
+    t: (cle) => TEXTES[/^fr/i.test(document.documentElement?.lang ?? '') ? 'fr' : 'en'][cle],
+  };
+})();

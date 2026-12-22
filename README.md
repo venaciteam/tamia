@@ -1,0 +1,79 @@
+<img src="extension/icones/128.png" width="96" alt="Icône de Tamia : un gland sur un signet">
+
+# Tamia
+
+**Les boutons « À regarder plus tard » et « Enregistrer dans une playlist », partout où il en manque sur YouTube.** Extension pour Chrome.
+
+*[English below](#english).*
+
+> Projet indépendant, sans lien avec YouTube ni Google. YouTube est une marque de Google LLC.
+
+<!-- INSTALLATION : lien du Chrome Web Store à ajouter une fois l'extension acceptée. -->
+
+![Sur une miniature, l'horloge et le signet en haut à gauche](magasin/images/fr/1-miniatures.png)
+
+| Dans les notifications | Sous la vidéo |
+| --- | --- |
+| ![Les deux boutons sous la miniature de chaque notification](magasin/images/fr/2-notifications.png) | ![Le bouton à côté de « Enregistrer », devenu une coche](magasin/images/fr/3-video.png) |
+
+## Où sont les boutons
+
+| Endroit | À regarder plus tard | Playlist |
+| --- | --- | --- |
+| Sous la vidéo | oui | déjà fourni par YouTube |
+| Notifications | oui | oui |
+| Miniatures, au survol (accueil, recherche, chaînes, Shorts, playlists, colonne de droite, fin de vidéo) | oui | oui |
+| Clic droit sur un lien YouTube, sur n'importe quel site | oui | oui |
+
+- L'horloge devient une coche quand la vidéo est dans la liste. Un second clic la retire.
+- « Enregistrer dans une playlist » ouvre la fenêtre de YouTube, avec toutes les playlists du compte.
+- Interface en français et en anglais, selon la langue de YouTube.
+
+## Confidentialité
+
+Aucune donnée n'est collectée, enregistrée ni envoyée ailleurs que chez YouTube, et l'extension ne lit aucun cookie. Détail : [CONFIDENTIALITE.md](CONFIDENTIALITE.md).
+
+## Un bandeau vert est apparu
+
+L'extension s'appuie sur la construction des pages de YouTube, qui change de temps en temps. Quand un emplacement n'est plus reconnu, un bandeau vert le dit au lieu de laisser un bouton disparaître sans explication. Le signaler dans les [tickets](https://github.com/venaciteam/tamia/issues), avec la page concernée, aide à le réparer.
+
+## Installer à la main
+
+1. [Télécharger la dernière version](https://github.com/venaciteam/tamia/releases/latest/download/tamia.zip) et la décompresser.
+2. Ouvrir `chrome://extensions` et activer le **mode développeur**.
+3. **Charger l'extension non empaquetée**, puis choisir le dossier décompressé.
+
+Installée ainsi, l'extension ne se met pas à jour toute seule.
+
+## Le code
+
+Aucune étape de compilation : le dossier `extension/` est l'extension, telle quelle.
+
+- `extension/page.js` : les boutons. Tout ce qui dépend des pages de YouTube est dans `YT`, en haut du fichier.
+- `extension/arriere-plan.js` : le menu du clic droit.
+- `extension/textes.js` et `extension/_locales/` : les textes.
+- `assets/logo/` : l'icône et le script qui la fabrique.
+- `essais/` : essais dans un Chrome jetable, sans compte (macOS, Node 22 ou plus) : `node essais/miniatures.mjs`, etc.
+- `scripts/empaqueter.mjs` : vérifie les fichiers et fabrique le `.zip`.
+
+Licence [MIT](LICENSE).
+
+Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!*, (CC) Blender Foundation | [studio.blender.org](https://studio.blender.org), licence [Creative Commons Attribution](https://creativecommons.org/licenses/by/4.0/deed.fr). La Blender Foundation n'a aucun lien avec ce projet. Les notifications montrées sont des exemples.
+
+---
+
+## English
+
+**“Watch later” and “Save to playlist” buttons, everywhere they are missing on YouTube.** A Chrome extension.
+
+![The clock and bookmark buttons on a thumbnail](magasin/images/en/1-miniatures.png)
+
+| In notifications | Below the video |
+| --- | --- |
+| ![Both buttons under each notification thumbnail](magasin/images/en/2-notifications.png) | ![The button next to Save, turned into a check mark](magasin/images/en/3-video.png) |
+
+- **Below the video**, in **notifications**, on **thumbnails** when hovered (home, search, channels, Shorts, playlists, sidebar, end screen), and by **right-clicking any YouTube link**, on any website.
+- The clock turns into a check mark once the video is in the list. Click again to remove it.
+- No data collected, no cookies read: requests are sent by the YouTube page itself. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
+
+This is an independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.

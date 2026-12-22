@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+*.log
+# Fichiers de travail, refaits par les scripts
+magasin/images/*/*-brut.png

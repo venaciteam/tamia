@@ -1,0 +1,52 @@
+# Fiche du Chrome Web Store
+
+À copier dans le tableau de bord du Store. Visibilité au départ : **non répertoriée**.
+
+Captures (1280 × 800) : `images/fr/1` à `3` pour la fiche française, `images/en/1` à `3` pour l'anglaise, sans les fichiers `-brut`. Refaites par `LANGUE=fr-FR node magasin/captures.mjs` (ou `en-US`).
+
+## Français
+
+**Résumé** : repris du manifeste (`description` dans `_locales/fr`).
+
+**Description** :
+
+Ajoute les boutons « À regarder plus tard » et « Enregistrer dans une playlist » là où il en manque sur YouTube.
+
+• Sous la vidéo : un bouton « À regarder plus tard » à côté des autres, de la même taille.
+• Dans les notifications : les deux boutons, sous la miniature.
+• Sur les miniatures, au survol : accueil, recherche, chaînes, Shorts, playlists, colonne de droite, fin de vidéo.
+• Au clic droit sur un lien YouTube, sur n'importe quel site.
+
+L'horloge devient une coche quand la vidéo est dans la liste. Un second clic la retire.
+
+Aucune donnée collectée, aucun cookie lu, aucune publicité. Le code est public.
+
+Projet indépendant, sans lien avec YouTube ni Google. YouTube est une marque de Google LLC. Films des captures : (CC) Blender Foundation | studio.blender.org.
+
+## English
+
+**Description**:
+
+Adds “Watch later” and “Save to playlist” buttons where they are missing on YouTube.
+
+• Below the video: a “Watch later” button next to the others, at the same size.
+• In notifications: both buttons, under the thumbnail.
+• On thumbnails, when hovered: home, search, channels, Shorts, playlists, sidebar, end screen.
+• By right-clicking a YouTube link, on any website.
+
+The clock turns into a check mark once the video is in the list. Click again to remove it.
+
+No data collected, no cookies read, no ads. The source code is public.
+
+Independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC. Films in the screenshots: (CC) Blender Foundation | studio.blender.org.
+
+## Onglet « Confidentialité » (réponses en anglais)
+
+- **Single purpose**: Save YouTube videos to “Watch later” or to a playlist from anywhere they appear.
+- **contextMenus**: Adds two entries when right-clicking a YouTube link: add to Watch later, save to playlist.
+- **scripting**: Passes the right-clicked video to an open YouTube tab, and shows a short confirmation in the page where the click happened.
+- **activeTab**: Shows that confirmation in the current page, only after the person used the right-click entry.
+- **Host permission (www.youtube.com)**: Shows the buttons in YouTube pages and passes requests to YouTube.
+- **Remote code**: No.
+- **Data usage**: aucune case à cocher (rien n'est collecté), puis les trois attestations.
+- **Privacy policy**: adresse de `CONFIDENTIALITE.md` sur GitHub.

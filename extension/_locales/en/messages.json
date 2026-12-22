@@ -1,0 +1,8 @@
+{
+  "nom": { "message": "Tamia" },
+  "description": { "message": "“Watch later” and “Save to playlist” buttons everywhere they are missing on YouTube." },
+  "menuPlusTard": { "message": "Add to Watch later" },
+  "menuPlaylist": { "message": "Save to playlist…" },
+  "attente": { "message": "Adding…" },
+  "silence": { "message": "YouTube did not respond, video not added" }
+}

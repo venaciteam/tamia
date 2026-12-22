@@ -1,0 +1,8 @@
+{
+  "nom": { "message": "Tamia" },
+  "description": { "message": "Les boutons « À regarder plus tard » et « Enregistrer dans une playlist » partout où il en manque sur YouTube." },
+  "menuPlusTard": { "message": "Ajouter à « À regarder plus tard »" },
+  "menuPlaylist": { "message": "Enregistrer dans une playlist…" },
+  "attente": { "message": "Ajout en cours…" },
+  "silence": { "message": "YouTube n’a pas répondu, vidéo non ajoutée" }
+}
