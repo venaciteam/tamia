@@ -58,7 +58,9 @@ Aucune étape de compilation : le dossier `extension/` est l'extension, telle qu
 - `essais/` : essais dans un Chrome jetable, sans compte (macOS, Node 22 ou plus) : `node essais/miniatures.mjs`, etc.
 - `scripts/empaqueter.mjs` : vérifie les fichiers et fabrique le `.zip`.
 
-Licence [MIT](LICENSE).
+Tamia est un logiciel libre et gratuit, sous licence [GPL v3 ou ultérieure](LICENSE). © 2026 Venacity
+
+Les versions publiées jusqu'à la 1.1.1 l'ont été sous licence MIT et le restent.
 
 Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!*, (CC) Blender Foundation | [studio.blender.org](https://studio.blender.org), licence [Creative Commons Attribution](https://creativecommons.org/licenses/by/4.0/deed.fr). La Blender Foundation n'a aucun lien avec ce projet. Les notifications montrées sont des exemples.
 
