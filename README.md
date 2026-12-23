@@ -47,6 +47,12 @@ L'extension s'appuie sur la construction des pages de YouTube, qui change de tem
 
 Installée ainsi, l'extension ne se met pas à jour toute seule.
 
+## Signaler un problème
+
+Les bugs et les idées sont les bienvenus dans les [tickets](https://github.com/venaciteam/tamia/issues) du dépôt (un compte GitHub est nécessaire, et un ticket est public). Indiquer la version de Tamia et la page concernée.
+
+Sans compte GitHub, ou pour un message privé : contact@vena.city.
+
 ## Le code
 
 Aucune étape de compilation : le dossier `extension/` est l'extension, telle quelle.
@@ -79,5 +85,7 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 - **Below the video**, in **notifications**, on **thumbnails** when hovered (home, search, channels, Shorts, playlists, sidebar, end screen), and by **right-clicking any YouTube link**, on any website.
 - The clock turns into a check mark once the video is in the list. Click again to remove it. Where YouTube already shows its own clock, on channel pages for instance, only the playlist button is added.
 - Nothing is sent anywhere but YouTube, and no cookies are read: requests are sent by the YouTube page itself. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
+
+Bugs and ideas are welcome in the [issues](https://github.com/venaciteam/tamia/issues) (you need a GitHub account, and issues are public). Without a GitHub account, or for a private message: contact@vena.city.
 
 This is an independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.
