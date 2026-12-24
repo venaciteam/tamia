@@ -21,7 +21,7 @@ L'horloge devient une coche quand la vidéo est dans la liste. Un second clic la
 
 En option, une playlist par défaut, à choisir en cliquant sur l'icône de Tamia : le signet y enregistre la vidéo en un clic, et un bouton « … » apparaît à côté pour en choisir une autre.
 
-Rien n'est envoyé ailleurs que chez YouTube. Aucun cookie lu, aucune publicité. Le code est public.
+L'extension n'envoie rien ailleurs que chez YouTube ; la playlist par défaut est retenue par Chrome. Aucun cookie lu, aucune publicité. Le code est public.
 
 Projet indépendant, sans lien avec YouTube ni Google. YouTube est une marque de Google LLC. Films des captures : (CC) Blender Foundation | studio.blender.org.
 
@@ -40,7 +40,7 @@ The clock turns into a check mark once the video is in the list. Click again to 
 
 Optionally, choose a default playlist by clicking the Tamia icon: the bookmark then saves the video there in one click, and a “…” button appears next to it to pick another one.
 
-Nothing is sent anywhere but YouTube. No cookies read, no ads. The source code is public.
+The extension sends nothing anywhere but YouTube; the default playlist is remembered by Chrome. No cookies read, no ads. The source code is public.
 
 Independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC. Films in the screenshots: (CC) Blender Foundation | studio.blender.org.
 
