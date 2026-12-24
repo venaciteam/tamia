@@ -19,6 +19,8 @@ Ajoute les boutons « À regarder plus tard » et « Enregistrer dans une playli
 
 L'horloge devient une coche quand la vidéo est dans la liste. Un second clic la retire.
 
+En option, une playlist par défaut, à choisir en cliquant sur l'icône de Tamia : le signet y enregistre la vidéo en un clic, et un bouton « … » apparaît à côté pour en choisir une autre.
+
 Rien n'est envoyé ailleurs que chez YouTube. Aucun cookie lu, aucune publicité. Le code est public.
 
 Projet indépendant, sans lien avec YouTube ni Google. YouTube est une marque de Google LLC. Films des captures : (CC) Blender Foundation | studio.blender.org.
@@ -36,6 +38,8 @@ Adds “Watch later” and “Save to playlist” buttons where they are missing
 
 The clock turns into a check mark once the video is in the list. Click again to remove it.
 
+Optionally, choose a default playlist by clicking the Tamia icon: the bookmark then saves the video there in one click, and a “…” button appears next to it to pick another one.
+
 Nothing is sent anywhere but YouTube. No cookies read, no ads. The source code is public.
 
 Independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC. Films in the screenshots: (CC) Blender Foundation | studio.blender.org.
@@ -43,8 +47,9 @@ Independent project, not affiliated with YouTube or Google. YouTube is a tradema
 ## Onglet « Confidentialité » (réponses en anglais)
 
 - **Single purpose**: Save YouTube videos to “Watch later” or to a playlist from anywhere they appear.
-- **contextMenus**: Adds two entries when right-clicking a YouTube link: add to Watch later, save to playlist.
-- **scripting**: Passes the right-clicked video to an open YouTube tab, and shows a short confirmation in the page where the click happened.
+- **contextMenus**: Adds entries when right-clicking a YouTube link: add to Watch later, add to the default playlist (if one is chosen), save to playlist.
+- **scripting**: Passes the right-clicked video to an open YouTube tab, and shows a short confirmation in the page where the click happened. Also asks that YouTube tab for the names of the playlists, to list them in the settings page.
+- **storage**: Remembers the default playlist chosen in the settings page (its name and ID), nothing else.
 - **activeTab**: Shows that confirmation in the current page, only after the person used the right-click entry.
 - **Host permission (www.youtube.com)**: Shows the buttons in YouTube pages and passes requests to YouTube.
 - **Remote code**: No.

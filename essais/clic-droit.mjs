@@ -7,7 +7,7 @@ const { sessionId } = await c.cdp('Target.attachToTarget', { targetId: t.targetI
 const sw = async (e) => { const r = await c.cdp('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }, sessionId); return r.exceptionDetails ? 'ERREUR ' + (r.exceptionDetails.exception?.description) : r.result.value; };
 const p = await c.page('https://www.youtube.com/watch?v=jNQXAC9IVRw');
 await c.refuser(p); await pause(6000);
-console.log('menus', await sw(`new Promise(f=>chrome.contextMenus.update('plus-tard',{},()=>chrome.contextMenus.update('playlist',{},()=>f(chrome.runtime.lastError?.message??'les deux existent'))))`));
+console.log('menus', await sw(`new Promise(f=>chrome.contextMenus.update('plus-tard',{},()=>chrome.contextMenus.update('defaut',{},()=>chrome.contextMenus.update('playlist',{},()=>f(chrome.runtime.lastError?.message??'les trois existent')))))`));
 console.log('liens', await sw(`JSON.stringify(['https://youtu.be/jNQXAC9IVRw?si=x','https://www.youtube.com/shorts/ebHcls54-ek','https://m.youtube.com/watch?v=jNQXAC9IVRw&t=4','https://www.youtube.com/playlist?list=PL1','https://www.youtube.com/live/jNQXAC9IVRw','https://evil.com/watch?v=jNQXAC9IVRw','https://notyoutube.com/watch?v=jNQXAC9IVRw'].map(idVideo))`));
 console.log('YouTube ouvert :', JSON.stringify(await sw(`ajouter({id:-1,url:'https://example.com/'},'jNQXAC9IVRw')`)));
 await p.aller('https://example.com', 1500);

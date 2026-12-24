@@ -22,14 +22,23 @@ Le tamia est un petit écureuil rayé qui amasse des réserves pour l'hiver ; en
 
 | Endroit | À regarder plus tard | Playlist |
 | --- | --- | --- |
-| Sous la vidéo | oui | déjà fourni par YouTube |
+| Sous la vidéo | oui | déjà fourni par YouTube ; un signet étoilé s'ajoute pour la playlist par défaut |
 | Notifications | oui | oui |
 | Miniatures, au survol (accueil, recherche, chaînes, Shorts, playlists, colonne de droite, fin de vidéo) | oui, sauf là où YouTube affiche déjà sa propre horloge | oui |
 | Clic droit sur un lien YouTube, sur n'importe quel site | oui | oui |
 
 - L'horloge devient une coche quand la vidéo est dans la liste. Un second clic la retire.
-- « Enregistrer dans une playlist » ouvre la fenêtre de YouTube, avec toutes les playlists du compte.
+- « Enregistrer dans une playlist » ouvre la fenêtre de YouTube, avec toutes les playlists du compte, sauf si une playlist par défaut est choisie.
 - Interface en français et en anglais, selon la langue de YouTube.
+
+## Playlist par défaut
+
+Facultative, elle se choisit en cliquant sur l'icône de Tamia, ou dans « Gérer l'extension », « Options de l'extension ».
+
+- Le signet porte alors une étoile et enregistre directement dans cette playlist. Un second clic en retire la vidéo.
+- Au survol du signet, un bouton « … » apparaît à côté : il ouvre la fenêtre de YouTube, pour choisir une autre playlist.
+- Le clic droit sur un lien YouTube gagne une entrée pour cette playlist.
+- Une vidéo déjà dans la playlist n'y est jamais ajoutée une seconde fois.
 
 ## Confidentialité
 
@@ -59,9 +68,10 @@ Aucune étape de compilation : le dossier `extension/` est l'extension, telle qu
 
 - `extension/page.js` : les boutons. Tout ce qui dépend des pages de YouTube est dans `YT`, en haut du fichier.
 - `extension/arriere-plan.js` : le menu du clic droit.
+- `extension/reglages.html` et `reglages.js` : le choix de la playlist par défaut ; `pont.js` le transmet aux pages de YouTube.
 - `extension/textes.js` et `extension/_locales/` : les textes.
 - `assets/logo/` : l'icône et le script qui la fabrique.
-- `essais/` : essais dans un Chrome jetable, sans compte (macOS, Node 22 ou plus) : `node essais/miniatures.mjs`, etc.
+- `essais/` : essais dans un Chrome jetable, sans compte (macOS ou Windows, Node 22 ou plus) : `node essais/miniatures.mjs`, etc.
 - `scripts/empaqueter.mjs` : vérifie les fichiers et fabrique le `.zip`.
 
 Tamia est un logiciel libre et gratuit, sous licence [GPL v3 ou ultérieure](LICENSE). © 2026 Venacity
@@ -84,6 +94,7 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 
 - **Below the video**, in **notifications**, on **thumbnails** when hovered (home, search, channels, Shorts, playlists, sidebar, end screen), and by **right-clicking any YouTube link**, on any website.
 - The clock turns into a check mark once the video is in the list. Click again to remove it. Where YouTube already shows its own clock, on channel pages for instance, only the playlist button is added.
+- Optional **default playlist**: click the Tamia icon to choose one. The bookmark then gets a star and saves straight to that playlist, a “…” button appears next to it to pick another one, and right-clicking a link offers it too. A video is never added twice.
 - Nothing is sent anywhere but YouTube, and no cookies are read: requests are sent by the YouTube page itself. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
 
 Bugs and ideas are welcome in the [issues](https://github.com/venaciteam/tamia/issues) (you need a GitHub account, and issues are public). Without a GitHub account, or for a private message: contact@vena.city.
