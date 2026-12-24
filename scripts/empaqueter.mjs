@@ -33,9 +33,11 @@ for (const langue of ['fr', 'en']) {
 // Page de réglages : ses fichiers existent, et ses textes aussi.
 const pages = [...new Set([manifeste.action?.default_popup, manifeste.options_ui?.page].filter(Boolean))];
 const scripts = pages.flatMap((p) => [...readFileSync(join(EXT, p), 'utf8').matchAll(/<script src="([^"]+)"/g)].map((x) => x[1]));
-for (const f of [manifeste.background.service_worker, ...scripts]) for (const [, cle] of readFileSync(join(EXT, f), 'utf8').matchAll(/(?:\bm|getMessage)\('(\w+)'/g)) if (!fr[cle]) erreurs.push(`${f} : texte « ${cle} » absent de _locales`);
+for (const f of [manifeste.background.service_worker, ...scripts]) for (const [, cle] of readFileSync(join(EXT, f), 'utf8').matchAll(/(?:\b(?:m|getMessage)\((?:actif \? )?|\? 'desactiver' : )'(\w+)'/g)) if (!fr[cle]) erreurs.push(`${f} : texte « ${cle} » absent de _locales`);
 
-const declares = [...pages, ...scripts, manifeste.background.service_worker, ...manifeste.content_scripts.flatMap((c) => c.js), ...Object.values(manifeste.icons ?? {})];
+const musique = [...(readFileSync(join(EXT, manifeste.background.service_worker), 'utf8').match(/SCRIPTS = \[([^\]]+)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((x) => x[1]);
+if (!musique.length) erreurs.push('arriere-plan.js : scripts de YouTube Music introuvables');
+const declares = [...pages, ...scripts, ...musique, manifeste.background.service_worker, ...manifeste.content_scripts.flatMap((c) => c.js), ...Object.values(manifeste.icons ?? {})];
 for (const f of declares) if (!existsSync(join(EXT, f))) erreurs.push(`manifest.json : ${f} n’existe pas`);
 if (!manifeste.icons?.['128']) erreurs.push('manifest.json : icône de 128 px absente (exigée par le Store)');
 for (const p of [...fichiers, join(RACINE, 'README.md'), join(RACINE, 'CONFIDENTIALITE.md')]) {

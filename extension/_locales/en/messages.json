@@ -21,5 +21,10 @@
   "vide": { "message": "No playlists on this account" },
   "perdue": { "message": "“$NOM$” was not found on this YouTube account.", "placeholders": { "nom": { "content": "$1" } } },
   "enregistre": { "message": "Setting saved" },
-  "echecEnregistrement": { "message": "Setting not saved, please retry" }
+  "echecEnregistrement": { "message": "Setting not saved, please retry" },
+  "aideMusique": { "message": "A “Save to playlist” button in the player bar. YouTube Music reuses the last playlist chosen." },
+  "activerMusique": { "message": "Turn on for YouTube Music" },
+  "musiqueActive": { "message": "On" },
+  "desactiver": { "message": "Turn off" },
+  "musiqueEchec": { "message": "Access not granted, please retry" }
 }

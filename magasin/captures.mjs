@@ -1,6 +1,6 @@
 // Captures des boutons sur le vrai YouTube, puis images du Store (1280 × 800) et du README.
-//   LANGUE=fr-FR node magasin/captures.mjs              les trois scènes, en français (en-US pour l'anglais)
-//   LANGUE=fr-FR node magasin/captures.mjs video        une seule : miniatures, notifications ou video
+//   LANGUE=fr-FR node magasin/captures.mjs              les quatre scènes, en français (en-US pour l'anglais)
+//   LANGUE=fr-FR node magasin/captures.mjs video        une seule : miniatures, notifications, video ou playlist
 // Sans compte : les réponses de YouTube aux demandes de l'extension sont simulées, et les notifications
 // sont des exemples affichés dans le vrai menu. Vidéos : films du Blender Studio, réutilisables avec mention
 // « (CC) Blender Foundation | studio.blender.org », logos exclus : seules des images des films sont montrées.
@@ -19,15 +19,22 @@ const TEXTES = fr ? {
   miniatures: ['Sur chaque miniature', 'Un clic, et la vidéo est mise de côté. L’aperçu continue derrière.'],
   notifications: ['Dans les notifications', 'Une nouvelle vidéo au mauvais moment ? Elle attendra dans la liste, ou dans une playlist.'],
   video: ['Juste sous la vidéo', 'Le bouton devient une coche une fois la vidéo ajoutée. Un second clic la retire.'],
+  playlist: ['Une playlist par défaut', 'Un clic sur le signet y range la vidéo. « … » donne accès aux autres playlists.'],
+  listes: ['Courts métrages', 'Musique', 'Recettes', 'Documentaires', 'À écouter en voiture'],
   notif: (f) => `Chaîne de démonstration a mis en ligne ${f}`, quand: ['il y a 2 heures', 'il y a 5 heures', 'il y a 1 jour', 'il y a 2 jours'],
 } : {
   miniatures: ['On every thumbnail', 'One click and the video is set aside. The preview keeps playing.'],
   notifications: ['In your notifications', 'New video, bad timing? Keep it for later, or save it to a playlist.'],
   video: ['Right below the video', 'The button turns into a check mark once the video is added. Click again to remove it.'],
+  playlist: ['A default playlist', 'One click on the bookmark saves the video there. “…” opens the other playlists.'],
+  listes: ['Short films', 'Music', 'Recipes', 'Documentaries', 'For the drive'],
   notif: (f) => `Demo channel uploaded: ${f}`, quand: ['2 hours ago', '5 hours ago', '1 day ago', '2 days ago'],
 };
 
+// Playlists de démonstration ; la première sert de playlist par défaut dans la quatrième scène.
+const LISTES = [['WL', 'WL'], ...TEXTES.listes.map((nom, i) => [`PLdemonstration${i}`, nom])];
 const c = await lancer(join(RACINE, 'extension'), [1280, 1000]);
+const arrierePlan = await c.arrierePlan();
 const p = await c.page();
 await p.s('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 2, mobile: false });
 await p.s('Network.setCookie', { name: 'PREF', value: 'f6=400', domain: '.youtube.com', path: '/', secure: true }); // thème sombre
@@ -36,7 +43,7 @@ c.ecoutes.push((m) => {
   if (m.method !== 'Fetch.requestPaused') return;
   const { requestId, request } = m.params;
   const reponse = request.url.includes('edit_playlist') ? { status: 'STATUS_SUCCEEDED', actions: [] }
-    : { contents: [{ addToPlaylistRenderer: { playlists: [{ playlistAddToOptionRenderer: { playlistId: 'WL', containsSelectedVideos: 'NONE' } }] } }] };
+    : { contents: [{ addToPlaylistRenderer: { playlists: LISTES.map(([playlistId, nom]) => ({ playlistAddToOptionRenderer: { playlistId, title: { simpleText: nom }, containsSelectedVideos: 'NONE' } })) } }] };
   p.s('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'content-type', value: 'application/json' }], body: Buffer.from(JSON.stringify(reponse)).toString('base64') });
 });
 const ouvrir = async (url) => { await p.aller(url, 2500); await p.prete(); await pause(3000); await p.ev(`ytcfg.set('LOGGED_IN',true);0`); };
@@ -58,6 +65,26 @@ if (faire('miniatures')) {
   const v = await boite(`${ligne}.querySelector('ytd-thumbnail,yt-thumbnail-view-model')`);
   await viser(v.x + 25, v.y + 26); await pause(10500); // l'aperçu de la vidéo a démarré
   await prendre('1-miniatures', { x: v.x - 12, y: v.y - 12, w: v.w + 24, h: v.h + 24 });
+}
+
+// 4. Playlist par défaut : la page de réglages, puis le signet étoilé et « … » sur une miniature
+if (faire('playlist')) {
+  await ouvrir(RECHERCHE);
+  await arrierePlan(`chrome.storage.sync.set({playlist:${JSON.stringify({ id: LISTES[1][0], nom: LISTES[1][1] })}})`);
+  const r = await c.page();
+  await r.s('Emulation.setDeviceMetricsOverride', { width: 340, height: 420, deviceScaleFactor: 3, mobile: false });
+  await r.aller(`chrome-extension://${c.ext.id}/reglages.html`, 2500);
+  if ((await r.ev(`document.querySelectorAll('label').length`)) !== LISTES.length) throw new Error('playlists absentes des réglages : relancer');
+  const h = await r.ev(`Math.floor(document.querySelector('footer').getBoundingClientRect().top)+4`); // sans la ligne de la version, qui vieillirait
+  await r.ev(`document.querySelector('footer').style.visibility='hidden';0`);
+  writeFileSync(join(SORTIE, '4-reglages-brut.png'), Buffer.from((await r.s('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 340, height: h, scale: 1 } })).data, 'base64'));
+  await p.s('Page.bringToFront');
+  const ligne = `[...document.querySelectorAll('ytd-video-renderer')].find(e=>e.querySelector('a[href*="${FILMS[2][1]}"]'))`;
+  await p.ev(`(()=>{const e=${ligne};scrollBy(0,e.getBoundingClientRect().top-200)})()`); await pause(700);
+  const v = await boite(`${ligne}.querySelector('ytd-thumbnail,yt-thumbnail-view-model')`);
+  await viser(v.x + 63, v.y + 26); await pause(10500);
+  await prendre('4-playlist', { x: v.x - 12, y: v.y - 12, w: v.w + 24, h: v.h + 24 });
+  await arrierePlan(`chrome.storage.sync.remove('playlist')`);
 }
 
 // 2. Notifications
@@ -106,11 +133,11 @@ const image = (n) => `data:image/png;base64,${readFileSync(join(SORTIE, `${n}-br
 const cote = (n) => { const d = readFileSync(join(SORTIE, `${n}-brut.png`)); return d.readUInt32BE(16) / d.readUInt32BE(20); };
 await p.s('Page.navigate', { url: 'about:blank' }); await pause(500);
 await p.s('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-for (const [n, cle, disposition] of [['1-miniatures', 'miniatures', 'cote'], ['2-notifications', 'notifications', 'cote'], ['3-video', 'video', 'haut']]) {
+for (const [n, cle, disposition] of [['1-miniatures', 'miniatures', 'cote'], ['2-notifications', 'notifications', 'cote'], ['3-video', 'video', 'haut'], ['4-playlist', 'playlist', 'deux']]) {
   if (!faire(cle)) continue;
-  const [titre, sous] = TEXTES[cle]; const k = cote(n);
-  const [l, h] = disposition === 'haut' ? (1120 / k <= 540 ? [1120, 1120 / k] : [540 * k, 540]) : [640 * k <= 690 ? 640 * k : 690, 640 * k <= 690 ? 640 : 690 / k];
-  await p.ev(`document.documentElement.innerHTML=${JSON.stringify(`<style>body{margin:0;width:1280px;height:800px;overflow:hidden;box-sizing:border-box;background:linear-gradient(#e6b28a,#9e5a38);color:#fff;font-family:-apple-system,'Helvetica Neue',sans-serif;display:flex;align-items:center;justify-content:center;gap:${disposition === 'haut' ? 36 : 56}px;flex-direction:${disposition === 'haut' ? 'column' : 'row'}}h1{font-size:54px;line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}p{font-size:25px;line-height:1.4;margin:0}.t{${disposition === 'haut' ? 'text-align:center;max-width:1100px' : 'width:430px'}}img{display:block;width:${l}px;height:${h}px;border-radius:18px;box-shadow:0 24px 60px rgba(50,20,5,.45)}</style><body><div class="t"><h1>${titre}</h1><p>${sous}</p></div><img src="${image(n)}"></body>`)};0`);
+  const [titre, sous] = TEXTES[cle]; const k = cote(n); const deux = disposition === 'deux';
+  const [l, h] = deux ? [400 * k, 400] : disposition === 'haut' ? (1120 / k <= 540 ? [1120, 1120 / k] : [540 * k, 540]) : [640 * k <= 690 ? 640 * k : 690, 640 * k <= 690 ? 640 : 690 / k];
+  await p.ev(`document.documentElement.innerHTML=${JSON.stringify(`<style>body{margin:0;width:1280px;height:800px;overflow:hidden;box-sizing:border-box;background:linear-gradient(#e6b28a,#9e5a38);color:#fff;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:${disposition === 'cote' ? 56 : 36}px;flex-direction:${disposition === 'cote' ? 'row' : 'column'}}h1{font-size:54px;line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}p{font-size:25px;line-height:1.4;margin:0}.t{${disposition === 'cote' ? 'width:430px' : 'text-align:center;max-width:1100px'}}img{display:block;width:${l}px;height:${h}px;border-radius:18px;box-shadow:0 24px 60px rgba(50,20,5,.45)}.i{display:flex;align-items:center;gap:32px}.i img:first-child:not(:last-child){width:auto}</style><body><div class="t"><h1>${titre}</h1><p>${sous}</p></div><div class="i">${deux ? `<img src="${image('4-reglages')}">` : ''}<img src="${image(n)}"></div></body>`)};0`);
   await pause(400);
   writeFileSync(join(SORTIE, `${n}.png`), Buffer.from((await p.s('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
 }

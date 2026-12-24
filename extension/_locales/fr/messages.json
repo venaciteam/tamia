@@ -21,5 +21,10 @@
   "vide": { "message": "Aucune playlist sur ce compte" },
   "perdue": { "message": "« $NOM$ » est introuvable sur ce compte YouTube.", "placeholders": { "nom": { "content": "$1" } } },
   "enregistre": { "message": "Réglage enregistré" },
-  "echecEnregistrement": { "message": "Réglage non enregistré, réessayer" }
+  "echecEnregistrement": { "message": "Réglage non enregistré, réessayer" },
+  "aideMusique": { "message": "Un bouton « Enregistrer dans une playlist » dans la barre du lecteur. YouTube Music reprend la dernière playlist choisie." },
+  "activerMusique": { "message": "Activer sur YouTube Music" },
+  "musiqueActive": { "message": "Activé" },
+  "desactiver": { "message": "Désactiver" },
+  "musiqueEchec": { "message": "Accès non accordé, réessayer" }
 }

@@ -1,5 +1,5 @@
-// La page de réglages : un seul choix, la playlist par défaut. Elle s'ouvre par l'icône de Tamia, ou
-// depuis « Gérer l'extension », « Options de l'extension ».
+// La page de réglages : la playlist par défaut, et l'accès facultatif à YouTube Music. Elle s'ouvre par
+// l'icône de Tamia, ou depuis « Gérer l'extension », « Options de l'extension ».
 const m = (cle, ...valeurs) => chrome.i18n.getMessage(cle, valeurs);
 const un = (id) => document.getElementById(id);
 const [etat, bouton] = un('etat').children;
@@ -9,7 +9,8 @@ let choisie = null;  // { id, nom }
 let listes = [];
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
-document.body.classList.toggle('fenetre', chrome.extension.getViews({ type: 'popup' }).includes(window));
+const petite = chrome.extension.getViews({ type: 'popup' }).includes(window); // ouverte par l'icône
+document.body.classList.toggle('fenetre', petite);
 un('titre').textContent = m('titreDefaut');
 un('aide').textContent = m('aide');
 un('recherche').placeholder = m('chercher');
@@ -79,6 +80,32 @@ async function charger() {
   if (!listes.length) dire(m('vide'));
   else if (choisie && !actuelle) dire(m('perdue', choisie.nom), null, null, true);
 }
+
+// ---------------------------------------------------------------- YouTube Music
+const MUSIQUE = { origins: ['https://music.youtube.com/*'] };
+const [etatMusique, boutonMusique] = un('musique').children;
+un('aide-musique').textContent = m('aideMusique');
+
+// La petite fenêtre propose l'activation, puis n'en parle plus : « Désactiver » est dans les options de l'extension.
+let vuInactif = false;
+async function afficherMusique() {
+  const actif = await chrome.permissions.contains(MUSIQUE);
+  vuInactif ||= !actif;
+  un('bloc-musique').hidden = petite && actif && !vuInactif;
+  boutonMusique.hidden = petite && actif;
+  un('musique').classList.toggle('actif', actif);
+  etatMusique.textContent = actif ? `${m('musiqueActive')} ✓` : '';
+  boutonMusique.textContent = m(actif ? 'desactiver' : 'activerMusique');
+  boutonMusique.onclick = () => {
+    // La demande d'accès doit partir du clic lui-même. Chrome peut fermer cette fenêtre pour la montrer :
+    // la suite est donc faite par arriere-plan.js.
+    if (actif) chrome.runtime.sendMessage('quitter-musique').then(afficherMusique, afficherMusique);
+    else chrome.permissions.request(MUSIQUE).then(afficherMusique, () => { etatMusique.textContent = m('musiqueEchec'); });
+  };
+}
+chrome.permissions.onAdded.addListener(afficherMusique);
+chrome.permissions.onRemoved.addListener(afficherMusique);
+afficherMusique();
 
 un('recherche').addEventListener('input', () => { afficher(); un('listes').scrollTop = 0; });
 

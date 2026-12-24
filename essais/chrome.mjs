@@ -8,16 +8,18 @@ const LANGUE = process.env.LANGUE ?? 'fr-FR';
 const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   ...[process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean).map((d) => join(d, 'Google/Chrome/Application/chrome.exe'))].find((c) => c && existsSync(c));
 export const pause = (ms) => new Promise((f) => setTimeout(f, ms));
-export async function lancer(extension, taille = [1624, 969]) {
+// fenetre : un vrai Chrome, sa fenêtre hors de l'écran. YouTube Music refuse le mode sans fenêtre.
+export async function lancer(extension, taille = [1624, 969], { fenetre = false } = {}) {
   const profil = mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), 'arpt-'));
   if (!CHROME) throw new Error('Chrome introuvable : donner son chemin dans la variable CHROME');
-  const p = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', `--user-data-dir=${profil}`, '--use-mock-keychain', '--password-store=basic', '--no-first-run', '--no-default-browser-check', '--mute-audio', '--lang=fr-FR', `--window-size=${taille}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
+  const mode = fenetre ? ['--no-startup-window', '--window-position=-20000,-20000', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion'] : ['--headless=new'];
+  const p = spawn(CHROME, [...mode, '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', `--user-data-dir=${profil}`, '--use-mock-keychain', '--password-store=basic', '--no-first-run', '--no-default-browser-check', '--mute-audio', `--lang=${LANGUE}`, `--window-size=${taille}`, ...(fenetre ? [] : ['about:blank'])], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
   let n = 0; const attente = new Map(); const ecoutes = []; let tampon = '';
   p.stdio[4].on('data', (d) => { tampon += d; let i; while ((i = tampon.indexOf('\0')) >= 0) { const m = JSON.parse(tampon.slice(0, i)); tampon = tampon.slice(i + 1); if (m.id) { const a = attente.get(m.id); attente.delete(m.id); m.error ? a.non(new Error(JSON.stringify(m.error))) : a.oui(m.result); } else ecoutes.forEach((f) => f(m)); } });
   const cdp = (method, params = {}, sessionId) => new Promise((oui, non) => { const id = ++n; attente.set(id, { oui, non }); p.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0'); });
   const ext = extension ? await cdp('Extensions.loadUnpacked', { path: extension }) : null;
   async function page(url) {
-    const { targetId } = await cdp('Target.createTarget', { url: 'about:blank' });
+    const { targetId } = await cdp('Target.createTarget', { url: 'about:blank', ...(fenetre ? { newWindow: true, background: true, left: -20000, top: -20000, width: taille[0], height: taille[1] } : {}) });
     const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true });
     const s = (m, q) => cdp(m, q, sessionId);
     await s('Page.enable'); await s('Runtime.enable'); await s('Network.enable');
