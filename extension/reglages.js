@@ -9,7 +9,8 @@ let choisie = null;  // { id, nom }
 let listes = [];
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
-document.body.classList.toggle('fenetre', chrome.extension.getViews({ type: 'popup' }).includes(window));
+const petite = chrome.extension.getViews({ type: 'popup' }).includes(window); // ouverte par l'icône
+document.body.classList.toggle('fenetre', petite);
 un('titre').textContent = m('titreDefaut');
 un('aide').textContent = m('aide');
 un('recherche').placeholder = m('chercher');
@@ -85,8 +86,13 @@ const MUSIQUE = { origins: ['https://music.youtube.com/*'] };
 const [etatMusique, boutonMusique] = un('musique').children;
 un('aide-musique').textContent = m('aideMusique');
 
+// La petite fenêtre propose l'activation, puis n'en parle plus : « Désactiver » est dans les options de l'extension.
+let vuInactif = false;
 async function afficherMusique() {
   const actif = await chrome.permissions.contains(MUSIQUE);
+  vuInactif ||= !actif;
+  un('bloc-musique').hidden = petite && actif && !vuInactif;
+  boutonMusique.hidden = petite && actif;
   un('musique').classList.toggle('actif', actif);
   etatMusique.textContent = actif ? `${m('musiqueActive')} ✓` : '';
   boutonMusique.textContent = m(actif ? 'desactiver' : 'activerMusique');

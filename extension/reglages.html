@@ -26,6 +26,7 @@
   label:has(:checked) { background: var(--choisi); }
   label span { min-width: 0; overflow-wrap: anywhere; }
   label small { display: block; color: var(--discret); font-size: 12px; line-height: 16px; }
+  body:has(#bloc-musique[hidden]) #listes { max-height: 264px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   #etat { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 0; padding: 8px 10px; color: var(--discret); font-size: 13px; line-height: 18px; }
   #etat.alerte { color: var(--alerte); }
@@ -44,7 +45,7 @@
   <div id="listes"></div>
 </fieldset>
 <div id="etat" role="status"><span></span><button type="button" hidden></button></div>
-<section aria-labelledby="titre-musique">
+<section id="bloc-musique" aria-labelledby="titre-musique" hidden>
   <h2 id="titre-musique">YouTube Music</h2>
   <p id="aide-musique"></p>
   <div id="musique"><span role="status"></span><button type="button" aria-describedby="aide-musique"></button></div>

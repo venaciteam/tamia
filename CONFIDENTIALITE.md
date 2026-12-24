@@ -20,7 +20,7 @@ Au sens de ces règles, l'extension traite du contenu de page : les liens et ide
 | Autorisation | Utilité |
 | --- | --- |
 | Accès à `www.youtube.com` | Afficher les boutons et transmettre les demandes à YouTube |
-| Accès à `music.youtube.com`, facultatif | Afficher le bouton du lecteur et lancer la commande d'enregistrement de YouTube Music. Demandé seulement par « Activer sur YouTube Music », rendu par « Désactiver » |
+| Accès à `music.youtube.com`, facultatif | Afficher le bouton du lecteur et lancer la commande d'enregistrement de YouTube Music. Demandé seulement par « Activer sur YouTube Music », rendu par « Désactiver », dans les options de l'extension |
 | `contextMenus` | Ajouter les entrées au menu du clic droit |
 | `scripting` | Transmettre un clic droit à un onglet YouTube et afficher la confirmation, demander à cet onglet le nom des playlists pour les réglages |
 | `activeTab` | Afficher la confirmation dans la page où le clic droit a eu lieu, seulement après ce clic |
@@ -46,7 +46,7 @@ Under the Chrome Web Store policies, the extension handles website content: vide
 | Permission | Purpose |
 | --- | --- |
 | Access to `www.youtube.com` | Show the buttons and pass requests to YouTube |
-| Access to `music.youtube.com`, optional | Show the player button and run YouTube Music's own save command. Only requested by “Turn on for YouTube Music”, given back by “Turn off” |
+| Access to `music.youtube.com`, optional | Show the player button and run YouTube Music's own save command. Only requested by “Turn on for YouTube Music”, given back by “Turn off”, in the extension options |
 | `contextMenus` | Add the right-click menu entries |
 | `scripting` | Pass a right-click to a YouTube tab and show the confirmation, ask that tab for the playlist names shown in the settings |
 | `activeTab` | Show the confirmation in the page where the right-click happened, only after that click |
