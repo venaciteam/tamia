@@ -85,6 +85,15 @@ if (faire('miniatures')) {
   const a = await p.ev(ancre);
   juger(a?.x === e.autre.x && a?.y === e.autre.y && !modifs().length, 'clic sur « … » : fenêtre de YouTube demandée, rien d’ajouté', { a, d: compte.demandes });
   await aller(v.x + v.w / 2, v.y + v.h / 2, 300); juger(!(await p.ev(PANNEAU))?.autre.vu, 'souris repartie : « … » disparaît');
+  // La fenêtre de YouTube, reproduite dans un coin : ce qui y est décoché se voit sur le signet.
+  await ouvrir(RECHERCHE); vider();
+  const [f] = await vignettes(200, 900); compte.contenu[MUSIQUE.id].push(f.id);
+  await p.ev(`(()=>{const a=document.querySelector('ytd-app');for(const o of [a,a.polymerController,a.inst])if(typeof o?.handleCommandWithCommandHandler==='function')o.handleCommandWithCommandHandler=()=>{const f=document.createElement('yt-contextual-sheet-layout');f.id='fausse-fenetre';f.style.cssText='position:fixed;right:0;bottom:0;width:200px;height:100px;z-index:9999;display:block';document.querySelector('ytd-popup-container').append(f)}})()`);
+  await aller(f.x + f.w / 2, f.y + f.h / 2, 1100); e = await p.ev(PANNEAU); const su = e?.signet.dessin;
+  await aller(e.signet.x + 16, e.signet.y + 16); await p.clic(e.signet.x + 54, e.signet.y + 16); await pause(400); e = await p.ev(PANNEAU);
+  juger(su === 'coche' && e?.signet.dessin === 'coche' && await p.ev(`!!document.getElementById('fausse-fenetre')`), 'fenêtre ouverte par « … » : la coche reste une coche', { su, e });
+  compte.contenu[MUSIQUE.id] = []; await p.ev(`document.getElementById('fausse-fenetre').click()`); await pause(2300); e = await p.ev(PANNEAU);
+  juger(e?.signet.dessin === 'etoile', 'décochée dans la fenêtre : le signet redevient une étoile', e);
 
   await ouvrir(RECHERCHE); vider();
   const [k, k2] = await vignettes(200, 900);
@@ -140,7 +149,10 @@ if (faire('rangee')) {
   const RANG = `(()=>{const m=document.querySelector('ytd-watch-metadata #actions ytd-menu-renderer');const l=[...m.querySelectorAll('button')].filter(e=>e.getBoundingClientRect().width>0);const y=l.map(e=>e.getBoundingClientRect().top);const b=document.querySelectorAll('#arpt-rangee button');const r=b[1].getBoundingClientRect();return {lignes:Math.max(...y)-Math.min(...y)<10?1:2,noms:l.map(e=>(e.closest('#arpt-rangee')?'*':'')+(e.getAttribute('aria-label')||'').slice(0,24)),direct:r.width>0&&{x:r.x+r.width/2,y:r.y+r.height/2,dessin:b[1].querySelector('.arpt-dessin').dataset.dessin,presse:b[1].ariaPressed},fenetre:b[0].getBoundingClientRect().width>0,bulle:document.querySelector('.arpt-bulle').textContent,sous:(()=>{const q=document.querySelector('.arpt-bulle').getBoundingClientRect();return q.width>0&&Math.abs(q.top-r.bottom-6)<=1&&Math.abs(q.left+q.width/2-r.left-r.width/2)<=1})()}})()`;
   for (const w of [1624, 1280, 1100, 1020, 900, 760, 640]) {
     await p.s('Emulation.setDeviceMetricsOverride', { width: w, height: 1000, deviceScaleFactor: 1, mobile: false }); await pause(2500);
-    const r = await p.ev(RANG); juger(r.lignes === 1, `${w} px, une ligne : ${r.noms.join(' | ')}`, r);
+    let r = await p.ev(RANG);
+    // vers 640 px, YouTube hésite un instant entre deux dispositions, avec ou sans Tamia
+    for (let i = 0; i < 12 && r.lignes > 1; i++) { await pause(500); r = await p.ev(RANG); }
+    juger(r.lignes === 1, `${w} px, une ligne : ${r.noms.join(' | ')}`, r);
   }
   await p.s('Emulation.setDeviceMetricsOverride', { width: 1624, height: 1000, deviceScaleFactor: 1, mobile: false }); await pause(2500);
   let r = await p.ev(RANG); juger(r.direct?.dessin === 'etoile', 'signet étoilé en place', r);

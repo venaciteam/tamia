@@ -139,6 +139,12 @@
     setTimeout(() => { if (messages.get(id) === m) { messages.delete(id); peindreTout(); } }, echec ? 4000 : 2000);
   }
 
+  // Ce qu'on sait reste affiché, mais sera relu à la prochaine occasion.
+  function oublier(id) {
+    const e = connus.get(id);
+    if (e) Object.assign(e, { quand: 0, tardLe: 0, defautLe: 0 });
+  }
+
   async function verifier(id) {
     if (!id || !connecte() || occupe(id, 'tard') || occupe(id, 'defaut') || Date.now() - (connus.get(id)?.quand ?? 0) < 60000) return;
     noter(id, { quand: Date.now() });
@@ -196,6 +202,7 @@
   const ancre = document.createElement('div');
   ancre.id = 'arpt-ancre';
 
+  let dansFenetre = null; // la vidéo dont la fenêtre a été ouverte en dernier
   async function ouvrirPlaylists(id, boite) {
     if (!connecte()) { dire(id, t('connexion'), true, 'defaut'); return false; }
     // YouTube place sa fenêtre à côté d'un élément : on lui donne un repère invisible, qui ne bouge plus.
@@ -217,7 +224,8 @@
       dire(id, t('change'), true, 'defaut');
       return false;
     }
-    connus.delete(id); // les listes suivies peuvent être cochées dans cette fenêtre
+    dansFenetre = id; // les listes suivies peuvent être cochées ou décochées dans cette fenêtre
+    oublier(id);
     for (let i = 0; i < 20; i++) {
       await pause(250);
       if ([...document.querySelectorAll(YT.fenetrePlaylists)].some((e) => e.getBoundingClientRect().width > 0)) return true;
@@ -762,8 +770,9 @@
   // Un clic dans un menu de YouTube peut modifier la liste : ce qu'on savait est à revérifier.
   document.addEventListener('click', (e) => {
     if (e.target.closest?.(YT.surgissants) && !e.target.closest('.arpt-notif')) {
-      for (const v of connus.values()) v.quand = 0;
-      if (rangee?.id) setTimeout(() => verifier(rangee.id), 1500);
+      for (const v of connus.keys()) oublier(v);
+      const dedans = e.target.closest(YT.fenetrePlaylists) ? dansFenetre : null;
+      setTimeout(() => { for (const v of new Set([rangee?.id, dedans])) if (v) verifier(v); }, 1500);
     }
   }, true);
 
