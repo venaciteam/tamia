@@ -4,5 +4,22 @@
   "menuPlusTard": { "message": "Add to Watch later" },
   "menuPlaylist": { "message": "Save to playlist…" },
   "attente": { "message": "Adding…" },
-  "silence": { "message": "YouTube did not respond, video not added" }
+  "silence": { "message": "YouTube did not respond, video not added" },
+  "menuDefaut": { "message": "Add to “$NOM$”", "placeholders": { "nom": { "content": "$1" } } },
+  "reglages": { "message": "Tamia: settings" },
+  "titreDefaut": { "message": "Default playlist" },
+  "aide": { "message": "Clicking the bookmark saves the video there. For another playlist, use “…”, which appears next to the bookmark." },
+  "aucune": { "message": "None" },
+  "aucuneAide": { "message": "The bookmark opens the YouTube window" },
+  "chercher": { "message": "Search playlists" },
+  "lecture": { "message": "Loading playlists…" },
+  "reessayer": { "message": "Try again" },
+  "ouvrirYoutube": { "message": "Open YouTube" },
+  "connexion": { "message": "Sign in to YouTube to see your playlists." },
+  "echecListes": { "message": "YouTube did not respond." },
+  "rien": { "message": "No playlist with this name" },
+  "vide": { "message": "No playlists on this account" },
+  "perdue": { "message": "“$NOM$” was not found on this YouTube account.", "placeholders": { "nom": { "content": "$1" } } },
+  "enregistre": { "message": "Setting saved" },
+  "echecEnregistrement": { "message": "Setting not saved, please retry" }
 }

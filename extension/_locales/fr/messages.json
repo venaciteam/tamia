@@ -4,5 +4,22 @@
   "menuPlusTard": { "message": "Ajouter à « À regarder plus tard »" },
   "menuPlaylist": { "message": "Enregistrer dans une playlist…" },
   "attente": { "message": "Ajout en cours…" },
-  "silence": { "message": "YouTube n’a pas répondu, vidéo non ajoutée" }
+  "silence": { "message": "YouTube n’a pas répondu, vidéo non ajoutée" },
+  "menuDefaut": { "message": "Ajouter à « $NOM$ »", "placeholders": { "nom": { "content": "$1" } } },
+  "reglages": { "message": "Tamia : réglages" },
+  "titreDefaut": { "message": "Playlist par défaut" },
+  "aide": { "message": "Un clic sur le signet y enregistre la vidéo. Pour une autre playlist : « … », qui apparaît à côté du signet." },
+  "aucune": { "message": "Aucune" },
+  "aucuneAide": { "message": "Le signet ouvre la fenêtre de YouTube" },
+  "chercher": { "message": "Chercher une playlist" },
+  "lecture": { "message": "Lecture des playlists…" },
+  "reessayer": { "message": "Réessayer" },
+  "ouvrirYoutube": { "message": "Ouvrir YouTube" },
+  "connexion": { "message": "Connexion à YouTube nécessaire pour voir les playlists." },
+  "echecListes": { "message": "YouTube n’a pas répondu." },
+  "rien": { "message": "Aucune playlist à ce nom" },
+  "vide": { "message": "Aucune playlist sur ce compte" },
+  "perdue": { "message": "« $NOM$ » est introuvable sur ce compte YouTube.", "placeholders": { "nom": { "content": "$1" } } },
+  "enregistre": { "message": "Réglage enregistré" },
+  "echecEnregistrement": { "message": "Réglage non enregistré, réessayer" }
 }

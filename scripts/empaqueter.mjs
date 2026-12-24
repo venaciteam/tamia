@@ -30,11 +30,16 @@ for (const langue of ['fr', 'en']) {
   for (const c of cles) if (t(c) === undefined) erreurs.push(`textes.js : « ${c} » manque en ${langue}`);
 }
 
-const declares = [manifeste.background.service_worker, ...manifeste.content_scripts.flatMap((c) => c.js), ...Object.values(manifeste.icons ?? {})];
+// Page de réglages : ses fichiers existent, et ses textes aussi.
+const pages = [...new Set([manifeste.action?.default_popup, manifeste.options_ui?.page].filter(Boolean))];
+const scripts = pages.flatMap((p) => [...readFileSync(join(EXT, p), 'utf8').matchAll(/<script src="([^"]+)"/g)].map((x) => x[1]));
+for (const f of [manifeste.background.service_worker, ...scripts]) for (const [, cle] of readFileSync(join(EXT, f), 'utf8').matchAll(/(?:\bm|getMessage)\('(\w+)'/g)) if (!fr[cle]) erreurs.push(`${f} : texte « ${cle} » absent de _locales`);
+
+const declares = [...pages, ...scripts, manifeste.background.service_worker, ...manifeste.content_scripts.flatMap((c) => c.js), ...Object.values(manifeste.icons ?? {})];
 for (const f of declares) if (!existsSync(join(EXT, f))) erreurs.push(`manifest.json : ${f} n’existe pas`);
 if (!manifeste.icons?.['128']) erreurs.push('manifest.json : icône de 128 px absente (exigée par le Store)');
 for (const p of [...fichiers, join(RACINE, 'README.md'), join(RACINE, 'CONFIDENTIALITE.md')]) {
-  if (!/\.(js|json|md)$/.test(p)) continue;
+  if (!/\.(js|json|md|html)$/.test(p)) continue;
   const texte = readFileSync(p, 'utf8');
   if (/nom provisoire|nom-provisoire/i.test(texte)) erreurs.push(`${relative(RACINE, p)} : nom provisoire encore présent`);
   if (/\/Users\/|[A-Z]:\\/.test(texte)) erreurs.push(`${relative(RACINE, p)} : chemin d’une machine`);
