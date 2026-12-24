@@ -14,6 +14,8 @@ async function page(nom, url, natif) {
   await p.aller(url, 2500); await p.prete(); await pause(2500);
   // chaque image affichée est notée : deux horloges ensemble, même un instant, comptent comme une faute
   await p.ev(`(()=>{window.__images=0;window.__doubles=0;const f=()=>{const e=${ETAT};window.__images++;if(e.horloge&&e.youtube)window.__doubles++;requestAnimationFrame(f)};f()})()`);
+  // publicités et playlists peuvent repousser la première vidéo hors de l'écran : descendre jusqu'à elle
+  await p.ev(`${VIGNETTES}.length||([...document.querySelectorAll('yt-thumbnail-view-model,ytd-thumbnail')].find((e)=>{const l=(e.closest('a')??e.querySelector('a'))?.href??'';return e.getBoundingClientRect().width>110&&l.includes('/watch?v=')&&!l.includes('list=')&&!e.closest('ytd-ad-slot-renderer')})?.scrollIntoView({block:'center'}),0)`); await pause(600);
   const cibles = (await p.ev(`${VIGNETTES}.map(b=>({x:b.x,y:b.y,w:b.width,h:b.height}))`)).slice(0, 3);
   for (const v of [...cibles, ...cibles.slice(0, 1)]) {
     await p.souris('mouseMoved', v.x + v.w / 2, v.y + v.h / 2); await pause(150);
