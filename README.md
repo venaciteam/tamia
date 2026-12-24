@@ -52,7 +52,7 @@ En option aussi : « Activer sur YouTube Music », dans les réglages de Tamia. 
 
 ## Confidentialité
 
-L'extension n'envoie rien ailleurs que chez YouTube et ne lit aucun cookie. La playlist par défaut est retenue par Chrome. Détail : [CONFIDENTIALITE.md](CONFIDENTIALITE.md).
+L'extension n'envoie rien ailleurs que chez YouTube et YouTube Music, et ne lit aucun cookie. La playlist par défaut est retenue par Chrome. Détail : [CONFIDENTIALITE.md](CONFIDENTIALITE.md).
 
 ## Un bandeau vert est apparu
 
@@ -108,7 +108,7 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 - The clock turns into a check mark once the video is in the list. Click again to remove it. Where YouTube already shows its own clock, on channel pages for instance, only the playlist button is added.
 - Optional **default playlist**: click the Tamia icon to choose one. The bookmark then gets a star and saves straight to that playlist, a “…” button appears next to it to pick another one, and right-clicking a link offers it too. A video is never added twice ([screenshot](magasin/images/en/4-playlist.png)).
 - Optional **YouTube Music** button: turn it on in Tamia's settings, and Chrome asks once for access to that site. It adds “Save to playlist” to the player bar and runs YouTube Music's own command, which reuses the last playlist chosen. To turn it off: “Manage extension”, “Extension options”.
-- The extension sends nothing anywhere but YouTube, and reads no cookies: requests are sent by the YouTube page itself. The default playlist is remembered by Chrome. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
+- The extension sends nothing anywhere but YouTube and YouTube Music, and reads no cookies: requests are sent by the page itself. The default playlist is remembered by Chrome. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
 
 Bugs and ideas are welcome in the [issues](https://github.com/venaciteam/tamia/issues) (you need a GitHub account, and issues are public). Without a GitHub account, or for a private message: contact@vena.city.
 
