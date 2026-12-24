@@ -42,6 +42,13 @@ Facultative, elle se choisit en cliquant sur l'icône de Tamia, ou dans « Gére
 
 ![Le choix de la playlist par défaut, et le signet étoilé avec son bouton « … » sur une miniature](magasin/images/fr/4-playlist.png)
 
+## YouTube Music
+
+En option aussi : « Activer sur YouTube Music », dans les réglages de Tamia. Chrome demande alors l'accès à ce site, une seule fois.
+
+- Un bouton « Enregistrer dans une playlist » s'ajoute à la barre du lecteur, pour le morceau en cours.
+- Il lance la commande de YouTube Music : la dernière playlist choisie est reprise pour le morceau suivant, avec « Modifier » pour en changer. La playlist par défaut de Tamia ne s'y applique pas.
+
 ## Confidentialité
 
 L'extension n'envoie rien ailleurs que chez YouTube et ne lit aucun cookie. La playlist par défaut est retenue par Chrome. Détail : [CONFIDENTIALITE.md](CONFIDENTIALITE.md).
@@ -71,6 +78,8 @@ Aucune étape de compilation : le dossier `extension/` est l'extension, telle qu
 - `extension/page.js` : les boutons. Tout ce qui dépend des pages de YouTube est dans `YT`, en haut du fichier.
 - `extension/arriere-plan.js` : le menu du clic droit.
 - `extension/reglages.html` et `reglages.js` : le choix de la playlist par défaut ; `pont.js` le transmet aux pages de YouTube.
+- `extension/musique.js` : le bouton de YouTube Music, posé seulement si l'accès est accordé. Ce qui dépend des pages de YouTube Music est dans `YTM`.
+- `extension/signal.js` : le bandeau vert, commun aux deux sites.
 - `extension/textes.js` et `extension/_locales/` : les textes.
 - `assets/logo/` : l'icône et le script qui la fabrique.
 - `essais/` : essais dans un Chrome jetable, sans compte (macOS ou Windows, Node 22 ou plus) : `node essais/miniatures.mjs`, etc.
@@ -97,6 +106,7 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 - **Below the video**, in **notifications**, on **thumbnails** when hovered (home, search, channels, Shorts, playlists, sidebar, end screen), and by **right-clicking any YouTube link**, on any website.
 - The clock turns into a check mark once the video is in the list. Click again to remove it. Where YouTube already shows its own clock, on channel pages for instance, only the playlist button is added.
 - Optional **default playlist**: click the Tamia icon to choose one. The bookmark then gets a star and saves straight to that playlist, a “…” button appears next to it to pick another one, and right-clicking a link offers it too. A video is never added twice ([screenshot](magasin/images/en/4-playlist.png)).
+- Optional **YouTube Music** button: turn it on in Tamia's settings, and Chrome asks once for access to that site. It adds “Save to playlist” to the player bar and runs YouTube Music's own command, which reuses the last playlist chosen.
 - The extension sends nothing anywhere but YouTube, and reads no cookies: requests are sent by the YouTube page itself. The default playlist is remembered by Chrome. See [CONFIDENTIALITE.md](CONFIDENTIALITE.md#english).
 
 Bugs and ideas are welcome in the [issues](https://github.com/venaciteam/tamia/issues) (you need a GitHub account, and issues are public). Without a GitHub account, or for a private message: contact@vena.city.
