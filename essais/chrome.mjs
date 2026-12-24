@@ -11,7 +11,7 @@ export const pause = (ms) => new Promise((f) => setTimeout(f, ms));
 export async function lancer(extension, taille = [1624, 969]) {
   const profil = mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), 'arpt-'));
   if (!CHROME) throw new Error('Chrome introuvable : donner son chemin dans la variable CHROME');
-  const p = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', `--user-data-dir=${profil}`, '--use-mock-keychain', '--password-store=basic', '--no-first-run', '--no-default-browser-check', '--mute-audio', '--lang=fr-FR', `--window-size=${taille}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
+  const p = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', `--user-data-dir=${profil}`, '--use-mock-keychain', '--password-store=basic', '--no-first-run', '--no-default-browser-check', '--mute-audio', `--lang=${LANGUE}`, `--window-size=${taille}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
   let n = 0; const attente = new Map(); const ecoutes = []; let tampon = '';
   p.stdio[4].on('data', (d) => { tampon += d; let i; while ((i = tampon.indexOf('\0')) >= 0) { const m = JSON.parse(tampon.slice(0, i)); tampon = tampon.slice(i + 1); if (m.id) { const a = attente.get(m.id); attente.delete(m.id); m.error ? a.non(new Error(JSON.stringify(m.error))) : a.oui(m.result); } else ecoutes.forEach((f) => f(m)); } });
   const cdp = (method, params = {}, sessionId) => new Promise((oui, non) => { const id = ++n; attente.set(id, { oui, non }); p.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0'); });

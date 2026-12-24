@@ -2,7 +2,7 @@
 
 À copier dans le tableau de bord du Store. Visibilité au départ : **non répertoriée**.
 
-Captures (1280 × 800) : `images/fr/1` à `3` pour la fiche française, `images/en/1` à `3` pour l'anglaise, sans les fichiers `-brut`. Refaites par `LANGUE=fr-FR node magasin/captures.mjs` (ou `en-US`).
+Captures (1280 × 800) : `images/fr/1` à `4` pour la fiche française, `images/en/1` à `4` pour l'anglaise, sans les fichiers `-brut`. Refaites par `LANGUE=fr-FR node magasin/captures.mjs` (ou `en-US`).
 
 ## Français
 
