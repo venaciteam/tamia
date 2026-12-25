@@ -10,7 +10,7 @@ Le tamia est un petit écureuil rayé qui amasse des réserves pour l'hiver ; en
 
 > Projet indépendant, sans lien avec YouTube ni Google. YouTube est une marque de Google LLC.
 
-<!-- INSTALLATION : lien du Chrome Web Store à ajouter une fois l'extension acceptée. -->
+**[Installer depuis le Chrome Web Store](https://chromewebstore.google.com/detail/tamia/oknhjpmphoideoeggcbjdajahgcmgmga)** : l'extension se met ensuite à jour toute seule.
 
 ![Sur une miniature, l'horloge et le signet en haut à gauche](magasin/images/fr/1-miniatures.png)
 
@@ -97,6 +97,8 @@ Images des captures : films *Spring*, *Sprite Fright*, *Coffee Run* et *WING IT!
 ## English
 
 **“Watch later” and “Save to playlist” buttons, everywhere they are missing on YouTube.** A Chrome extension, named after the chipmunk (*Tamias*), who stores food for the winter.
+
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/tamia/oknhjpmphoideoeggcbjdajahgcmgmga)**: the extension then updates itself.
 
 ![The clock and bookmark buttons on a thumbnail](magasin/images/en/1-miniatures.png)
 
